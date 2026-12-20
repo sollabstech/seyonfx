@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SEYON Investing – Website
 
-## Getting Started
+Next.js 16 (App Router) + Tailwind CSS v4. Black & metallic-gold premium fintech theme, Poppins font.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route       | File                       |
+| ----------- | -------------------------- |
+| `/`         | `app/page.tsx`             |
+| `/services` | `app/services/page.tsx`    |
+| `/about`    | `app/about/page.tsx`       |
+| `/blog`     | `app/blog/page.tsx`        |
+| `/contact`  | `app/contact/page.tsx`     |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Header, footer and page transition are shared via `app/layout.tsx` and `app/template.tsx`.
 
-## Learn More
+## Where to edit
 
-To learn more about Next.js, take a look at the following resources:
+- **Contact details, social links, Login / Create Account URLs, services list** – `lib/site.ts`
+- **Blog posts, categories, tags** – `lib/blog.ts`
+- **Banner (same on every page)** – `components/PageBanner.tsx`, artwork `public/images/banner-bull.png`
+- **Colours, buttons, card borders, animations** – `app/globals.css`
+- **Logo** – `components/Logo.tsx`, mark `public/images/logo-mark.png`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Still to connect
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Contact form and newsletter only validate and show a success message – hook them to your email/CRM (see `TODO` in `components/contact/ContactForm.tsx` and `components/blog/BlogListing.tsx`).
+- Market chart on Home uses indicative sample data – connect a market-data API for live prices.
+- Blog "Read More" article pages, Terms / Privacy / Disclaimer pages are not built yet.
