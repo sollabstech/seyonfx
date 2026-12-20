@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { GraduationCap, MapPin } from "lucide-react";
 import PageBanner, { MixedLine } from "@/components/PageBanner";
 import SectionTitle from "@/components/SectionTitle";
 import Reveal from "@/components/Reveal";
@@ -16,6 +17,17 @@ const values = [
   { icon: "/images/icon-innovation.png", title: "Innovation", text: ["Technology-driven", "tools and insights."] },
   { icon: "/images/icon-customer.png", title: "Customer First", text: ["Your financial goals", "are our priority."] },
 ];
+
+const founder = {
+  name: "Akash R",
+  role: "Founder, SEYON Investing",
+  photo: "/images/founder-akash.jpg",
+  intro: "Akash R founded SEYON Investing to make investing and trading simple, accessible and result-driven for everyone.",
+  facts: [
+    { icon: MapPin, label: "From", value: "Thanjavur, Tamil Nadu" },
+    { icon: GraduationCap, label: "Education", value: "Diploma in Mechanical Engineering" },
+  ],
+};
 
 const stats = [
   { icon: "/images/stat-investors.png", value: "10,000+", label: "Happy Investors" },
@@ -58,6 +70,56 @@ export default function AboutPage() {
               a simple, secure and rewarding investing experience for everyone.
             </p>
             <div className="gold-rule mt-8 w-[min(100%,380px)]" />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Founder ── */}
+      <section className="py-10">
+        <div className="container-x">
+          <SectionTitle subtitle="The person behind SEYON Investing.">
+            Meet Our <span className="text-gold-grad">Founder</span>
+          </SectionTitle>
+
+          <Reveal variant="zoom" className="mx-auto mt-9 max-w-[1080px]">
+            <article className="card-gold glow-b grid md:grid-cols-[minmax(0,410px)_minmax(0,1fr)]">
+              {/* The mask fades the photo into the card (down on mobile, right + down on desktop). */}
+              <div className="group relative aspect-[5/6] overflow-hidden rounded-t-[13px] bg-black [mask-image:linear-gradient(to_bottom,#000_68%,transparent)] md:aspect-auto md:min-h-[470px] md:rounded-l-[13px] md:rounded-tr-none md:[mask-composite:intersect] md:[mask-image:linear-gradient(to_right,#000_70%,transparent),linear-gradient(to_bottom,#000_84%,transparent)]">
+                <Image
+                  src={founder.photo}
+                  alt={`${founder.name}, ${founder.role}`}
+                  fill
+                  sizes="(min-width: 768px) 410px, 100vw"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                {/* soft gold halo behind the head */}
+                <div aria-hidden className="absolute inset-0 bg-[radial-gradient(55%_40%_at_50%_28%,rgba(212,175,55,0.16),transparent_70%)] mix-blend-screen" />
+              </div>
+
+              <div className="flex flex-col justify-center px-6 pt-2 pb-9 sm:px-10 md:py-12 lg:px-14">
+                <p className="flex items-center gap-4 text-[13px] font-medium tracking-[0.32em] text-gold-bright sm:text-[14px]">
+                  FOUNDER
+                  <span className="gold-rule-r inline-block h-[3px] w-[70px] rounded-full" />
+                </p>
+                <h3 className="mt-3 text-[40px] leading-tight font-bold text-gold-grad sm:text-[50px]">{founder.name}</h3>
+                <p className="mt-1 text-[17px] font-medium text-white sm:text-[19px]">{founder.role}</p>
+                <p className="mt-5 max-w-[520px] text-[16px] leading-[1.75] text-[#e6e6e6] sm:text-[17.5px]">{founder.intro}</p>
+
+                <ul className="mt-7 grid gap-4">
+                  {founder.facts.map(({ icon: Icon, label, value }) => (
+                    <li key={label} className="flex items-center gap-4">
+                      <span className="flex size-[50px] shrink-0 items-center justify-center rounded-xl border border-gold/55 bg-gold/[0.08] text-gold-bright shadow-[0_0_16px_rgba(212,175,55,0.15)]">
+                        <Icon className="size-[24px]" strokeWidth={1.8} aria-hidden />
+                      </span>
+                      <span>
+                        <span className="block text-[13px] tracking-wide text-muted uppercase">{label}</span>
+                        <span className="block text-[17px] font-medium text-white sm:text-[18px]">{value}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           </Reveal>
         </div>
       </section>

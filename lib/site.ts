@@ -7,12 +7,12 @@ export const site = {
   loginUrl: "/contact",
   signupUrl: "/contact",
   contact: {
-    addressLines: ["No. 123, Business Avenue,", "Coimbatore, Tamil Nadu – 641001, India"],
-    phone: "+91 98765 43210",
-    email: "support@seyoninvesting.com",
+    addressLines: ["Amar Jothi Nagar, Mettupalayam Road,", "Thudiyalur, Coimbatore, Tamil Nadu – 641034, India"],
+    phone: "+91 76959 42238",
+    email: "seyonak132@gmail.com",
     hours: ["Mon – Sat : 9:00 AM – 6:00 PM", "(Sunday Holiday)"],
     mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Business+Avenue+Coimbatore+Tamil+Nadu+641001",
+      "https://www.google.com/maps/search/?api=1&query=Amar+Jothi+Nagar+Mettupalayam+Road+Thudiyalur+Coimbatore+Tamil+Nadu+641034",
   },
   social: {
     youtube: "https://www.youtube.com/",
@@ -97,6 +97,24 @@ export const services: Service[] = [
     icon: "/images/svc-education.png",
     art: "/images/big-education.png",
   },
+  {
+    id: "algo-trading",
+    title: "Algo Trading",
+    shortTitle: ["Algo", "Trading"],
+    short: "Automated, rule-based strategies",
+    long: "Automated trading with smart, rule-based strategies.",
+    icon: "/images/svc-algo.png",
+    art: "/images/svc-algo.png",
+  },
+  {
+    id: "forex-trading",
+    title: "Forex Trading",
+    shortTitle: ["Forex", "Trading"],
+    short: "Trade global currencies in real time",
+    long: "Trade global currencies with real-time market opportunities.",
+    icon: "/images/svc-forex.png",
+    art: "/images/svc-forex.png",
+  },
 ];
 
 export const footerServices = [
@@ -106,4 +124,6 @@ export const footerServices = [
   { label: "Mutual Funds", id: "mutual-funds" },
   { label: "Portfolio Management", id: "portfolio-management" },
   { label: "Trading Education", id: "trading-education" },
+  { label: "Algo Trading", id: "algo-trading" },
+  { label: "Forex Trading", id: "forex-trading" },
 ];

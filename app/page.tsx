@@ -32,7 +32,7 @@ export default function Home() {
             Our <span className="text-gold-grad">Services</span>
           </SectionTitle>
 
-          <div className="mt-9 grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-9 grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-4 xl:gap-5">
             {services.map((s, i) => (
               <Reveal key={s.id} delay={i * 70} className="h-full">
                 <Link
@@ -82,7 +82,7 @@ export default function Home() {
       <section className="pt-8 pb-12">
         <div className="container-x">
           <Reveal className="rounded-2xl border border-gold/45 bg-[linear-gradient(180deg,#121212,#0c0c0c)] p-4 sm:p-6 lg:p-7">
-            <div className="grid items-center gap-7 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)]">
+            <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)]">
               <div className="px-2 lg:px-4">
                 <div className="flex items-center gap-3">
                   <div className="relative h-[46px] w-[56px] shrink-0">

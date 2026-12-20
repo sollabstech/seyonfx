@@ -10,6 +10,8 @@ const enquiryOptions = [
   "Mutual Funds",
   "Portfolio Management",
   "Trading Education",
+  "Algo Trading",
+  "Forex Trading",
   "Account Assistance",
   "Other",
 ];

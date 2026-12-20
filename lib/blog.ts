@@ -114,6 +114,4 @@ export const posts: Post[] = [
   },
 ];
 
-export const popularSlugs = ["how-to-start-trading", "best-investment-options-for-beginners", "risk-management-in-trading"];
-
 export const popularTags = ["Nifty", "Trading", "Investment", "MutualFunds", "StockMarket", "SIP"];

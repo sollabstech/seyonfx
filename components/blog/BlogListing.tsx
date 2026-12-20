@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Flame, Mail, Search, Tag } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Mail, Search, Tag } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { categories, popularSlugs, popularTags, posts, type Post } from "@/lib/blog";
+import { categories, popularTags, posts, type Post } from "@/lib/blog";
 
 const PER_PAGE = 6;
 
@@ -106,7 +106,6 @@ export default function BlogListing() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const current = Math.min(page, totalPages);
   const visible = filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE);
-  const popular = popularSlugs.map((s) => posts.find((p) => p.slug === s)!).filter(Boolean);
 
   const goTo = (n: number) => {
     setPage(n);
@@ -266,37 +265,6 @@ export default function BlogListing() {
                   <Search className="size-5" strokeWidth={2.6} />
                 </button>
               </form>
-            </SideCard>
-
-            <SideCard icon={<Flame className="size-6 fill-gold-bright text-gold" strokeWidth={1.6} />} title="Popular Posts">
-              <ul className="divide-y divide-white/10">
-                {popular.map((p) => (
-                  <li key={p.slug}>
-                    <button
-                      onClick={() => {
-                        setDraft(p.title);
-                        setQuery(p.title);
-                        setCategory("all");
-                        goTo(1);
-                      }}
-                      className="group flex w-full items-center gap-4 py-3 text-left first:pt-0"
-                    >
-                      <span className="relative h-[68px] w-[104px] shrink-0 overflow-hidden rounded-lg">
-                        <Image src={p.image} alt="" fill sizes="104px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
-                      </span>
-                      <span>
-                        <span className="block text-[15px] leading-snug font-medium text-white transition-colors group-hover:text-gold-light">
-                          {p.title}
-                        </span>
-                        <span className="mt-1.5 flex items-center gap-1.5 text-[13px] text-[#d6d6d6]">
-                          <Clock className="size-[14px] text-gold-bright" strokeWidth={2} />
-                          {p.readTime}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
             </SideCard>
 
             <SideCard highlight icon={<Mail className="size-7 fill-gold-bright text-[#3a2a06]" strokeWidth={1.5} />} title="Subscribe to Our Newsletter">

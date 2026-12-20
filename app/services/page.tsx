@@ -10,7 +10,8 @@ import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Equity, commodity and derivatives trading, mutual funds, portfolio management and trading education.",
+  description:
+    "Equity, commodity, derivatives, algo and forex trading, mutual funds, portfolio management and trading education.",
 };
 
 const steps = [
@@ -38,9 +39,15 @@ export default function ServicesPage() {
             Our Services
           </SectionTitle>
 
-          <div className="mx-auto mt-10 grid max-w-[1200px] gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-8">
+          {/* Flex-wrap (not grid) so a short last row sits centred under the others. */}
+          <div className="mx-auto mt-10 flex max-w-[1200px] flex-wrap justify-center gap-6 lg:gap-8">
             {services.map((s, i) => (
-              <Reveal key={s.id} id={s.id} delay={(i % 3) * 90} className="scroll-mt-28">
+              <Reveal
+                key={s.id}
+                id={s.id}
+                delay={(i % 3) * 90}
+                className="w-full scroll-mt-28 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]"
+              >
                 <article className="card-gold card-hover glow-b flex h-full flex-col items-center px-6 pt-5 pb-8 text-center">
                   <div className="relative h-[132px] w-full max-w-[290px]">
                     <Image src={s.art} alt="" fill sizes="290px" className="object-contain" />
