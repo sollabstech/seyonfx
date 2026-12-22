@@ -37,9 +37,9 @@ export default function Footer() {
       <div className="container-x relative z-10 py-12 lg:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:flex lg:justify-between lg:gap-6">
           {/* brand */}
-          <div className="sm:col-span-2">
+          <div className="flex w-fit flex-col items-center sm:col-span-2">
             <Logo size="lg" />
-            <p className="mt-6 text-[18px] font-medium tracking-[0.16em] whitespace-nowrap text-gold-light">
+            <p className="mt-5 text-[18px] font-medium tracking-[0.16em] whitespace-nowrap text-gold-light">
               Invest <span className="mx-1.5 text-gold">•</span> Trade <span className="mx-1.5 text-gold">•</span> Grow
             </p>
           </div>

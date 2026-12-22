@@ -7,12 +7,14 @@ export const site = {
   loginUrl: "/contact",
   signupUrl: "/contact",
   contact: {
-    addressLines: ["Amar Jothi Nagar, Mettupalayam Road,", "Thudiyalur, Coimbatore, Tamil Nadu – 641034, India"],
+    addressLines: ["132/6, Amar Jothi Nagar, Mettupalayam Road,", "Thudiyalur, Coimbatore, Tamil Nadu – 641034, India"],
     phone: "+91 76959 42238",
     email: "seyonak132@gmail.com",
+    // WhatsApp chat number in international format, digits only (91 = India).
+    whatsapp: "917695942238",
     hours: ["Mon – Sat : 9:00 AM – 6:00 PM", "(Sunday Holiday)"],
     mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Amar+Jothi+Nagar+Mettupalayam+Road+Thudiyalur+Coimbatore+Tamil+Nadu+641034",
+      "https://www.google.com/maps/search/?api=1&query=132%2F6+Amar+Jothi+Nagar+Mettupalayam+Road+Thudiyalur+Coimbatore+Tamil+Nadu+641034",
   },
   social: {
     youtube: "https://www.youtube.com/",

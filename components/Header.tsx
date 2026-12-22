@@ -41,7 +41,7 @@ export default function Header() {
         scrolled ? "bg-ink/90 shadow-[0_8px_30px_rgba(0,0,0,0.55)] backdrop-blur-md" : "bg-ink"
       }`}
     >
-      <div className="container-x flex h-[84px] items-center justify-between gap-6">
+      <div className="container-x flex h-[80px] items-center justify-between gap-6 lg:h-[92px]">
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-[clamp(1.5rem,3.4vw,3.4rem)] lg:flex">
@@ -97,7 +97,7 @@ export default function Header() {
       {open && (
         <div
           id="mobile-menu"
-          className="animate-menu-in fixed inset-x-0 top-[85px] bottom-0 overflow-y-auto bg-ink/97 backdrop-blur-md lg:hidden"
+          className="animate-menu-in fixed inset-x-0 top-[81px] bottom-0 overflow-y-auto bg-ink/97 backdrop-blur-md lg:hidden"
         >
           <nav aria-label="Mobile" className="container-x flex flex-col py-6">
             {navLinks.map((l) => {
